@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <title>Vigilantes - Control de Personal</title>
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/"><i class="fa-solid fa-shield-halved me-2"></i>Turnos Vigilancia</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link active" href="/Vigilants">Vigilantes</a>
+            <a class="nav-link" href="/turnos">Turnos</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fa-solid fa-users me-2"></i>Personal de Vigilancia</h2>
+        <a href="/Vigilants/newVigilant" class="btn btn-primary"><i class="fa-solid fa-user-plus me-1"></i>Añadir Vigilante</a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div th:each="v : ${vigilantes}" class="col">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-header d-flex justify-content-between align-items-center bg-white border-0 pt-3">
+                    <span th:if="${v.disponible}" class="badge bg-success">Disponible</span>
+                    <span th:if="${!v.disponible}" class="badge bg-warning text-dark">En Turno / Ocupado</span>
+                    <small class="text-muted" th:text="${'ID: ' + v.id}"></small>
+                </div>
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <img th:if="${v.disponible}" src="https://cdn-icons-png.flaticon.com/512/1022/1022382.png" width="80" alt="Guard Icon">
+                        <img th:if="${!v.disponible}" src="https://cdn-icons-png.flaticon.com/512/1022/1022332.png" width="80" alt="Guard Busy">
+                    </div>
+                    <h5 class="card-title fw-bold" th:text="${v.name + (v.apellido != null ? ' ' + v.apellido : '')}"></h5>
+                    <p class="text-muted mb-2" th:text="${v.company}"></p>
+                    
+                    <ul class="list-group list-group-flush text-start mb-3">
+                        <li class="list-group-item" th:if="${v.cedula != null}"><strong>Cédula:</strong> <span th:text="${v.cedula}"></span></li>
+                        <li class="list-group-item"><strong>Edad:</strong> <span th:text="${v.age} + ' años'"></span></li>
+                        <li class="list-group-item"><strong>Teléfono:</strong> <span th:text="${v.telefono}"></span></li>
+                        <li class="list-group-item" th:if="${v.email != null}"><strong>Email:</strong> <span th:text="${v.email}"></span></li>
+                        <li class="list-group-item"><strong>Puesto:</strong> <span th:text="${v.puestoVigilancia}"></span></li>
+                    </ul>
+
+                    <div class="d-grid gap-2">
+                        <form th:action="@{/Vigilant/{id}(id=${v.id})}" th:method="patch">
+                            <button type="submit" class="btn btn-outline-secondary w-100 btn-sm">
+                                Cambiar Estado (<span th:text="${v.disponible ? 'Desactivar' : 'Activar'}"></span>)
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-white border-0 d-flex justify-content-between pb-3">
+                    <a th:href="@{/vigilante/edit/{id}(id=${v.id})}" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-pen me-1"></i>Editar</a>
+                    <form th:action="@{/Vigilant/{id}(id=${v.id})}" th:method="delete" onsubmit="return confirm('¿Seguro de eliminar este vigilante?');">
+                        <button type="submit" class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-trash me-1"></i>Eliminar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

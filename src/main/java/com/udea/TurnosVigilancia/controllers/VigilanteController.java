@@ -1,51 +1,40 @@
 package com.udea.TurnosVigilancia.controllers;
 
-
 import com.udea.TurnosVigilancia.entity.Vigilante;
 import com.udea.TurnosVigilancia.services.VigilanteService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.view.RedirectView;
 
-import java.util.List;
-
-
-@RestController
+@Controller
 public class VigilanteController {
+
     @Autowired
     private VigilanteService vigilanteService;
 
     @PostMapping("/addVigilante")
-    public Vigilante saveVigilante(@RequestBody Vigilante vigilante){
-        return vigilanteService.saveVigilante(vigilante);
-
-    }
-    @GetMapping("/Vigilants")
-    public List<Vigilante> findAllVigilants(){
-
-        return  vigilanteService.getVigilante();
+    public RedirectView saveVigilante(@ModelAttribute Vigilante vigilante, Model model) {
+        vigilanteService.saveVigilante(vigilante);
+        return new RedirectView("/Vigilants");
     }
 
-
-    @GetMapping("/Vigilante/{id}")
-    public Vigilante findByID(@PathVariable Integer id){
-        return vigilanteService.getVigilanteById(id);
+    @DeleteMapping("/Vigilant/{id}")
+    public RedirectView deleteVigilante(@PathVariable Integer id) {
+        vigilanteService.deleteVigilante(id);
+        return new RedirectView("/Vigilants");
     }
 
-    @PostMapping("/addVigilants")
-    public List<Vigilante> saveVigilants(@RequestBody List<Vigilante> vigilants){
-        return vigilanteService.saveVigilants(vigilants);
+    @PatchMapping("/Vigilant/{id}")
+    public RedirectView updateVigilanteDisponible(@PathVariable("id") Integer id) {
+        vigilanteService.markVigilanteDisponible(id);
+        return new RedirectView("/Vigilants");
     }
 
-    @PutMapping("/updateVigilante")
-    public  Vigilante updateVigilante(@RequestBody Vigilante vigilante){
-        return vigilanteService.updateVigilante(vigilante);
+    @PostMapping("/Vigilante/update")
+    public RedirectView updateVigilante(@ModelAttribute Vigilante vigilante) {
+        vigilanteService.updateVigilante(vigilante);
+        return new RedirectView("/Vigilants");
     }
-
-    @DeleteMapping("/deleteVigilante/{id}")
-    public String deleteVigilante(@PathVariable Integer id){
-        return vigilanteService.deleteVigilante(id);
-    }
-
-   }
-
+}
