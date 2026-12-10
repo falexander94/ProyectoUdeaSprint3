@@ -4,8 +4,8 @@ spring:
       client:
         registration:
           auth0:
-            client-id: c1lB11evFUlxlRSseRwc6AmW7dUtyKW3
-            client-secret: es0tUuKsrNhJqZ4yzIZASXRzkNFBJzFmIX2ehpizRGzf3M9DGWuMGh6VwxKjC5RQ
+            client-id: ${AUTH0_CLIENT_ID}
+            client-secret: ${AUTH0_CLIENT_SECRET}
             scope:
               - openid
               - profile
@@ -13,4 +13,4 @@ spring:
         provider:
           auth0:
             # trailing slash is important!
-            issuer-uri: https://dev-n7ir8m4kilimjdlh.us.auth0.com/
+            issuer-uri: ${AUTH0_ISSUER_URI}

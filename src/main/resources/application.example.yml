@@ -1,0 +1,28 @@
+# Archivo de ejemplo - NO colocar credenciales reales aquí
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/turnosvigilancia
+    username: root
+    password: tu_password_mysql_local
+  jpa:
+    hibernate:
+      ddl-auto: update
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+  security:
+    oauth2:
+      client:
+        registration:
+          auth0:
+            client-id: TU_AUTH0_CLIENT_ID
+            client-secret: TU_AUTH0_CLIENT_SECRET
+            scope:
+              - openid
+              - profile
+              - email
+        provider:
+          auth0:
+            # trailing slash is important!
+            issuer-uri: https://tu-dominio.us.auth0.com/

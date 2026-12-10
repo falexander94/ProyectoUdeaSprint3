@@ -67,7 +67,9 @@ com.udea.TurnosVigilancia
 
 ---
 
-## ⚙️ Configuración del Entorno
+## ⚙️ Configuración del Entorno (Variables de Entorno y Seguridad)
+
+Por seguridad, **ninguna contraseña o secreto real se almacena en el código fuente**. La configuración lee sus valores desde **variables de entorno** o desde un archivo local `.env` ignorado por Git (`.gitignore`).
 
 ### 1. Base de Datos (MySQL)
 Asegúrate de contar con un servidor MySQL activo y crear la base de datos:
@@ -75,34 +77,25 @@ Asegúrate de contar con un servidor MySQL activo y crear la base de datos:
 CREATE DATABASE turnosvigilancia;
 ```
 
-Configura las credenciales en `src/main/resources/application.properties`:
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/turnosvigilancia
-spring.datasource.username=tu_usuario
-spring.datasource.password=tu_contraseña
-spring.jpa.hibernate.ddl-auto=update
-spring.mvc.hiddenmethod.filter.enabled=true
+### 2. Configurar Variables de Entorno (`.env`)
+Copia el archivo de ejemplo `.env.example` como `.env` en la raíz del proyecto (o consulta la plantilla [`src/main/resources/application.example.yml`](src/main/resources/application.example.yml)):
+
+```bash
+cp .env.example .env
 ```
 
-### 2. Autenticación OAuth2 (Auth0)
-Configura tus credenciales de Auth0 en `src/main/resources/application.yml`:
-```yaml
-spring:
-  security:
-    oauth2:
-      client:
-        registration:
-          auth0:
-            client-id: TU_CLIENT_ID
-            client-secret: TU_CLIENT_SECRET
-            scope:
-              - openid
-              - profile
-              - email
-        provider:
-          auth0:
-            issuer-uri: https://TU_DOMINIO_AUTH0.auth0.com/
+Edita `.env` con tus credenciales locales reales (este archivo está protegido en `.gitignore` y nunca se sube a GitHub):
+```env
+DB_URL=jdbc:mysql://localhost:3306/turnosvigilancia
+DB_USERNAME=root
+DB_PASSWORD=tu_password_mysql_local
+
+AUTH0_CLIENT_ID=tu_auth0_client_id
+AUTH0_CLIENT_SECRET=tu_auth0_client_secret
+AUTH0_ISSUER_URI=https://tu-dominio.us.auth0.com/
 ```
+
+Los archivos [`src/main/resources/application.properties`](src/main/resources/application.properties) y [`src/main/resources/application.yml`](src/main/resources/application.yml) ya están configurados para resolver automáticamente `${DB_PASSWORD}`, `${AUTH0_CLIENT_ID}`, `${AUTH0_CLIENT_SECRET}` y `${AUTH0_ISSUER_URI}`.
 
 ---
 
